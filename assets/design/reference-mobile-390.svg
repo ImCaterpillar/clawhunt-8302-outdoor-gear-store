@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="792" viewBox="0 0 680 792" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <rect width="680" height="792" fill="#f4f2ec"/>
+  <text x="36" y="48" font-size="22" font-weight="800" fill="#142420">KESTREL LAB 原创设计参考稿 03 — 移动端 390px 响应式线框</text>
+  
+  <rect x="360" y="76" width="282" height="680" rx="36" fill="#142420"/>
+  <rect x="370" y="86" width="262" height="660" rx="28" fill="#f4f2ec"/>
+  <rect x="370" y="86" width="262" height="66" fill="#ffffff"/>
+  <text x="382" y="114" font-size="12" font-weight="900" fill="#142420">▲ KESTREL</text>
+  <rect x="550" y="98" width="72" height="28" rx="14" fill="#142420"/>
+  <text x="586" y="116" text-anchor="middle" font-size="10" fill="#fff">购物袋</text>
+  <text x="382" y="142" font-size="10" fill="#33433c">首页  全部装备  订单中心</text>
+  <rect x="382" y="164" width="238" height="120" rx="14" fill="#1b352b"/>
+  <text x="396" y="198" font-size="13" font-weight="800" fill="#fff">参数透明的机能装备</text>
+  <rect x="396" y="220" width="86" height="24" rx="5" fill="#e8622c"/>
+  <rect x="382" y="298" width="238" height="190" rx="12" fill="#ffffff"/>
+  <rect x="394" y="310" width="214" height="98" rx="8" fill="#e8ece6"/>
+  <rect x="484" y="322" width="34" height="74" rx="8" fill="#4a5538"/>
+  <text x="396" y="434" font-size="11" font-weight="700" fill="#182622">鹞式 22L 全天候机能双肩包</text>
+  <text x="396" y="466" font-size="14" font-weight="900" fill="#c84b18">¥1290</text>
+  <rect x="548" y="448" width="62" height="26" rx="6" fill="#e8622c"/>
+  <text x="36" y="110" font-size="16" font-weight="800" fill="#142420">移动端 390×844 适配规范</text>
+  <text x="36" y="150" font-size="13" fill="#33433c">· 顶栏允许换行，按钮最小高度 32px</text>
+  <text x="36" y="182" font-size="13" fill="#33433c">· Hero 由双列切换为单列</text>
+  <text x="36" y="214" font-size="13" fill="#33433c">· 商品卡片网格切换为单列</text>
+  <text x="36" y="246" font-size="13" fill="#33433c">· 详情页图库与参数表上下排列</text>
+  <text x="36" y="278" font-size="13" fill="#33433c">· 根节点 scrollWidth ≤ innerWidth + 1</text>
+
+</svg>

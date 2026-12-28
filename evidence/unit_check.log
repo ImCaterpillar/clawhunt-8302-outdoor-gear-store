@@ -1,0 +1,13 @@
+=== KESTREL LAB core unit_check.mjs ===
+Time: 2026-12-28T19:14:24.201Z | Node v24.16.0 | win32 x64
+[PASS] Runtime JS syntax valid (node --check)
+[PASS] Catalog dataset scale and SKU structure (12 products, 6 categories, SKUs)
+[PASS] Zero external CDN references in HTML/CSS/JS
+[PASS] filterItems multi-filter determinism and price sort
+[PASS] validateBooking boundary validation (phone, date, qty, address)
+[PASS] SKU stock clamping never exceeds stock or 20
+[PASS] Coupons: WELCOME100 threshold, MEMBER300 role gate, TRAIL9 cap 500
+[PASS] Totals: member 5% discount + shipping weight steps + free shipping + full insurance identity
+[PASS] Totals: express not free, small order pays standard shipping, empty cart = 0
+[PASS] Order fulfillment state machine and illegal transition rejection
+Summary: 10 passed, 0 failed

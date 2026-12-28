@@ -1,0 +1,47 @@
+{
+  "coupons": {
+    "WELCOME100": {
+      "type": "fixed",
+      "value": 10000,
+      "minAfterMemberCents": 80000,
+      "roles": [
+        "guest",
+        "member"
+      ],
+      "label": "满 800 减 100"
+    },
+    "TRAIL9": {
+      "type": "rate",
+      "rate": 0.9,
+      "maxDiscountCents": 50000,
+      "minAfterMemberCents": 150000,
+      "roles": [
+        "guest",
+        "member"
+      ],
+      "label": "满 1500 享 9 折（最高减 500）"
+    },
+    "MEMBER300": {
+      "type": "fixed",
+      "value": 30000,
+      "minAfterMemberCents": 200000,
+      "roles": [
+        "member"
+      ],
+      "label": "会员专享满 2000 减 300"
+    }
+  },
+  "memberDiscountRate": 0.95,
+  "shipping": {
+    "standardFreeThresholdCents": 29900,
+    "standardBaseCents": 1200,
+    "standardExtraPerKgCents": 400,
+    "expressBaseCents": 2200,
+    "expressExtraPerKgCents": 800
+  },
+  "insurance": {
+    "none": 0,
+    "basic": 800,
+    "full": "ceil(afterDiscountGoodsCents * 0.02 / 100) * 100"
+  }
+}

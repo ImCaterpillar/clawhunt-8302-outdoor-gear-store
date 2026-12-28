@@ -1,0 +1,60 @@
+{
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "id": "E2E-01",
+      "category": "visual",
+      "pass": true,
+      "detail": "desktop hero/featured ok: {'sw': 1440, 'iw': 1440, 'cards': 6}"
+    },
+    {
+      "id": "E2E-02",
+      "category": "functional",
+      "pass": true,
+      "detail": "bags=2, dcf=1 (山脊 38L DCF 超轻重装包), empty_tip=True, reset=12"
+    },
+    {
+      "id": "E2E-03",
+      "category": "functional",
+      "pass": true,
+      "detail": "selected sand SKU price=¥1340"
+    },
+    {
+      "id": "E2E-04",
+      "category": "functional",
+      "pass": true,
+      "detail": "member coupon & totals ok ({'role': 'member', 'cartLen': 1, 'qty': 2}); coupon_msg='已使用：满 800 减 100'"
+    },
+    {
+      "id": "E2E-05",
+      "category": "functional",
+      "pass": true,
+      "detail": "form error='收货人姓名至少 2 个字；请输入有效的 11 位大陆手机号；详细收货地址至少 6 个字', statuses: 待付款 -> 已支付/待发货 -> 已发货"
+    },
+    {
+      "id": "E2E-06",
+      "category": "functional",
+      "pass": true,
+      "detail": "after reload status=已发货, role=★ 机能会员 (95折)"
+    },
+    {
+      "id": "E2E-07",
+      "category": "quantitative",
+      "pass": true,
+      "detail": "stock before=当前选中：曜石黑 · 单件重量 210g · 现货库存 25 件, after order=24, after cancel=25"
+    },
+    {
+      "id": "E2E-08",
+      "category": "visual",
+      "pass": true,
+      "detail": "mobile overflow home=0px, cart=0px"
+    },
+    {
+      "id": "E2E-09",
+      "category": "functional",
+      "pass": true,
+      "detail": "external_requests=0, pageerrors=[]"
+    }
+  ]
+}

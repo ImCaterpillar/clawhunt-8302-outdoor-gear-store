@@ -1,0 +1,36 @@
+=== Order #8302 Clean Environment Verification ===
+Time: 2026-12-29T03:14:24.0569663+08:00
+Python: Python 3.12.3
+Node: v24.16.0
+
+$ node reference/tests/unit_check.mjs
+=== KESTREL LAB core unit_check.mjs ===
+Time: 2026-12-28T19:14:24.201Z | Node v24.16.0 | win32 x64
+[PASS] Runtime JS syntax valid (node --check)
+[PASS] Catalog dataset scale and SKU structure (12 products, 6 categories, SKUs)
+[PASS] Zero external CDN references in HTML/CSS/JS
+[PASS] filterItems multi-filter determinism and price sort
+[PASS] validateBooking boundary validation (phone, date, qty, address)
+[PASS] SKU stock clamping never exceeds stock or 20
+[PASS] Coupons: WELCOME100 threshold, MEMBER300 role gate, TRAIL9 cap 500
+[PASS] Totals: member 5% discount + shipping weight steps + free shipping + full insurance identity
+[PASS] Totals: express not free, small order pays standard shipping, empty cart = 0
+[PASS] Order fulfillment state machine and illegal transition rejection
+Summary: 10 passed, 0 failed
+[exit_code=0]
+
+$ python verifier/verify_e2e.py --evidence-dir evidence/screenshots --json-out verifier/e2e_report.json
+[PASS] E2E-01 (visual) desktop hero/featured ok: {'sw': 1440, 'iw': 1440, 'cards': 6}
+[PASS] E2E-02 (functional) bags=2, dcf=1 (山脊 38L DCF 超轻重装包), empty_tip=True, reset=12
+[PASS] E2E-03 (functional) selected sand SKU price=¥1340
+[PASS] E2E-04 (functional) member coupon & totals ok ({'role': 'member', 'cartLen': 1, 'qty': 2}); coupon_msg='已使用：满 800 减 100'
+[PASS] E2E-05 (functional) form error='收货人姓名至少 2 个字；请输入有效的 11 位大陆手机号；详细收货地址至少 6 个字', statuses: 待付款 -> 已支付/待发货 -> 已发货
+[PASS] E2E-06 (functional) after reload status=已发货, role=★ 机能会员 (95折)
+[PASS] E2E-07 (quantitative) stock before=当前选中：曜石黑 · 单件重量 210g · 现货库存 25 件, after order=24, after cancel=25
+[PASS] E2E-08 (visual) mobile overflow home=0px, cart=0px
+[PASS] E2E-09 (functional) external_requests=0, pageerrors=[]
+
+E2E SUMMARY: 9/9 passed
+[exit_code=0]
+
+OVERALL_RESULT: ALL PASSED (unit 10/10, e2e 9/9)

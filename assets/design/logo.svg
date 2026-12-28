@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="40" viewBox="0 0 160 40">
+  <polygon points="20,4 38,34 2,34" fill="#e8622c"/>
+  <polygon points="20,13 30,29 10,29" fill="#142420"/>
+  <text x="46" y="27" font-family="Segoe UI, sans-serif" font-size="19" font-weight="900" letter-spacing="1.5" fill="#142420">KESTREL LAB</text>
+</svg>

@@ -1,0 +1,477 @@
+{
+  "pid": "8302",
+  "title": "KESTREL LAB 狂想机能实验室 — 电商店铺 · Visual Coding 专家题",
+  "version": "1.0",
+  "generated_at": "2026-12-29T03:14:10",
+  "grading_scale": "boolean（每条判据独立判「是」或「否」；blocker 判据任一不满足则整体不通过）",
+  "categories": {
+    "visual": 7,
+    "functional": 11,
+    "quantitative": 9
+  },
+  "execution_tests": {
+    "unit": "node reference/tests/unit_check.mjs",
+    "e2e": "python verifier/verify_e2e.py --evidence-dir evidence/screenshots"
+  },
+  "items": [
+    {
+      "id": "VIS-01",
+      "category": "visual",
+      "criterion": "1440x900 桌面视口下首屏 Hero 完整展示标题与 CTA 按钮、精选主推卡片 >= 6 张，且页面无横向溢出（scrollWidth <= innerWidth）",
+      "pass_condition": "1440x900 桌面视口下首屏 Hero 完整展示标题与 CTA 按钮、精选主推卡片 >= 6 张，且页面无横向溢出（scrollWidth <= innerWidth）",
+      "verification_method": "verify_e2e.py E2E-01 PASS + 01_desktop_home.png",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "VIS-02",
+      "category": "visual",
+      "criterion": "品牌主色为深墨绿系（#142420 / #1b352b）配荧光橙强调色（#e8622c），Hero 与主按钮配色对比清晰",
+      "pass_condition": "品牌主色为深墨绿系（#142420 / #1b352b）配荧光橙强调色（#e8622c），Hero 与主按钮配色对比清晰",
+      "verification_method": "对照 evidence/screenshots/01_desktop_home.png 与 styles.css :root 令牌",
+      "type": "boolean",
+      "severity": "medium",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "VIS-03",
+      "category": "visual",
+      "criterion": "商品卡片包含内联 SVG 图形、分类胶囊标、防水等级角标（如 IPX6/IPX7）与价格",
+      "pass_condition": "商品卡片包含内联 SVG 图形、分类胶囊标、防水等级角标（如 IPX6/IPX7）与价格",
+      "verification_method": "检查首页/列表卡片 DOM 中 svg、.tag-corner、.tag-wp、.price 均非空",
+      "type": "boolean",
+      "severity": "medium",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "VIS-04",
+      "category": "visual",
+      "criterion": "商品详情页含 3 个图库视角切换按钮（主视图/材质细节/场景挂载）且点击后激活态与 SVG 图形同步切换",
+      "pass_condition": "商品详情页含 3 个图库视角切换按钮（主视图/材质细节/场景挂载）且点击后激活态与 SVG 图形同步切换",
+      "verification_method": "点击 .thumb-btn 观察 .thumb-btn.active 与 #gallery-main svg 更新",
+      "type": "boolean",
+      "severity": "medium",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "VIS-05",
+      "category": "visual",
+      "criterion": "390x844 移动端视口下首页与购物车抽屉均无横向溢出（scrollWidth - innerWidth <= 1px）",
+      "pass_condition": "390x844 移动端视口下首页与购物车抽屉均无横向溢出（scrollWidth - innerWidth <= 1px）",
+      "verification_method": "verify_e2e.py E2E-08 PASS + 05_mobile_390_home.png",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "VIS-06",
+      "category": "visual",
+      "criterion": "结算弹窗与 Toast 提示层级在页面最上层且居中/底部固定不遮挡表单主按钮",
+      "pass_condition": "结算弹窗与 Toast 提示层级在页面最上层且居中/底部固定不遮挡表单主按钮",
+      "verification_method": "打开 #modal 检查 z-index 150 与可见性",
+      "type": "boolean",
+      "severity": "low",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "VIS-07",
+      "category": "visual",
+      "criterion": "全站商品图与 Hero 图均为本地内联 SVG 矢量绘制，无裂图（broken img）图标",
+      "pass_condition": "全站商品图与 Hero 图均为本地内联 SVG 矢量绘制，无裂图（broken img）图标",
+      "verification_method": "检查 document.images 中无 naturalWidth===0 的裂图，且产品图为 SVG",
+      "type": "boolean",
+      "severity": "high",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-01",
+      "category": "functional",
+      "criterion": "目录视图可按分类筛选（如选「机能背包」只显示 2 件背包），并按价格升序/降序正确排列",
+      "pass_condition": "目录视图可按分类筛选（如选「机能背包」只显示 2 件背包），并按价格升序/降序正确排列",
+      "verification_method": "verify_e2e.py E2E-02 PASS 与 unit_check.mjs filterItems 断言",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-02",
+      "category": "functional",
+      "criterion": "关键字搜索（如输入 DCF）匹配商品名/材质并返回对应商品；输入无匹配词时显示空状态提示；点击重置筛选恢复全部商品",
+      "pass_condition": "关键字搜索（如输入 DCF）匹配商品名/材质并返回对应商品；输入无匹配词时显示空状态提示；点击重置筛选恢复全部商品",
+      "verification_method": "verify_e2e.py E2E-02 PASS",
+      "type": "boolean",
+      "severity": "high",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-03",
+      "category": "functional",
+      "criterion": "点击商品卡片「查看详情」进入详情视图并展示对应 SKU 规格按钮组、防水等级与材质参数表",
+      "pass_condition": "点击商品卡片「查看详情」进入详情视图并展示对应 SKU 规格按钮组、防水等级与材质参数表",
+      "verification_method": "verify_e2e.py E2E-03 PASS",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-04",
+      "category": "functional",
+      "criterion": "切换详情页 SKU（如切换至沙岩棕 22L）后详情价格更新为 ¥1340 且库存提示同步更新；缺货 SKU（铁锈橙 L）按钮禁用不可选",
+      "pass_condition": "切换详情页 SKU（如切换至沙岩棕 22L）后详情价格更新为 ¥1340 且库存提示同步更新；缺货 SKU（铁锈橙 L）按钮禁用不可选",
+      "verification_method": "verify_e2e.py E2E-03 PASS 并检查 disabled 属性",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-05",
+      "category": "functional",
+      "criterion": "顶栏点击访客按钮切换为「机能会员」后商品价格按 95 折计算展示，且会员状态持久化",
+      "pass_condition": "顶栏点击访客按钮切换为「机能会员」后商品价格按 95 折计算展示，且会员状态持久化",
+      "verification_method": "verify_e2e.py E2E-04、E2E-06 PASS",
+      "type": "boolean",
+      "severity": "high",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-06",
+      "category": "functional",
+      "criterion": "输入优惠券码并按规则校验：WELCOME100 满 800 减 100（未达门槛报错）、MEMBER300 仅会员可用、TRAIL9 满 1500 九折且最高减 500",
+      "pass_condition": "输入优惠券码并按规则校验：WELCOME100 满 800 减 100（未达门槛报错）、MEMBER300 仅会员可用、TRAIL9 满 1500 九折且最高减 500",
+      "verification_method": "unit_check.mjs 优惠券断言全过，且 verify_e2e.py E2E-04 PASS",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-07",
+      "category": "functional",
+      "criterion": "购物袋支持增减数量与移除单品；单 SKU 数量被钳位在库存上限与 20 件以内，缺货 SKU 无法加入",
+      "pass_condition": "购物袋支持增减数量与移除单品；单 SKU 数量被钳位在库存上限与 20 件以内，缺货 SKU 无法加入",
+      "verification_method": "unit_check.mjs clampQty 断言 + 点击 + 按钮至库存上限观察 Toast 提示",
+      "type": "boolean",
+      "severity": "high",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-08",
+      "category": "functional",
+      "criterion": "运费与保价试算正确：标准快递折后满 299 元免邮、超重按 kg 阶梯计费；顺丰不参与免邮；全额保价按折后货值 2% 向上取整到元",
+      "pass_condition": "运费与保价试算正确：标准快递折后满 299 元免邮、超重按 kg 阶梯计费；顺丰不参与免邮；全额保价按折后货值 2% 向上取整到元",
+      "verification_method": "unit_check.mjs Totals 断言全过",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-09",
+      "category": "functional",
+      "criterion": "结算表单对姓名少于 2 字、非 11 位手机号、短于 6 字地址、过去日期或越界数量给出中文错误提示并设置 aria-invalid=true，不生成订单",
+      "pass_condition": "结算表单对姓名少于 2 字、非 11 位手机号、短于 6 字地址、过去日期或越界数量给出中文错误提示并设置 aria-invalid=true，不生成订单",
+      "verification_method": "verify_e2e.py E2E-05 前半段 PASS",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-10",
+      "category": "functional",
+      "criterion": "合法结算后生成待付款订单并扣减 SKU 库存；订单中心依次执行模拟支付→模拟发货→确认收货使状态正确流转并生成运单号",
+      "pass_condition": "合法结算后生成待付款订单并扣减 SKU 库存；订单中心依次执行模拟支付→模拟发货→确认收货使状态正确流转并生成运单号",
+      "verification_method": "verify_e2e.py E2E-05 后半段 PASS",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "FUN-11",
+      "category": "functional",
+      "criterion": "待付款订单执行取消后状态变为已取消且对应 SKU 库存自动回补；非法状态跃迁（如待付款直接确认收货）被纯函数拒绝",
+      "pass_condition": "待付款订单执行取消后状态变为已取消且对应 SKU 库存自动回补；非法状态跃迁（如待付款直接确认收货）被纯函数拒绝",
+      "verification_method": "verify_e2e.py E2E-07 PASS 与 unit_check.mjs 状态机断言",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "QUA-01",
+      "category": "quantitative",
+      "criterion": "商品配置含 >= 12 个独立商品、6 个分类、每张 SKU 具备正整数价格（分）、重量（g）与非负整数库存",
+      "pass_condition": "商品配置含 >= 12 个独立商品、6 个分类、每张 SKU 具备正整数价格（分）、重量（g）与非负整数库存",
+      "verification_method": "node reference/tests/unit_check.mjs 数据集检查 PASS",
+      "type": "boolean",
+      "severity": "high",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "QUA-02",
+      "category": "quantitative",
+      "criterion": "filterItems 在相同输入条件下两次调用返回完全一致的 ID 序列（100% 确定性）",
+      "pass_condition": "filterItems 在相同输入条件下两次调用返回完全一致的 ID 序列（100% 确定性）",
+      "verification_method": "unit_check.mjs filterItems determinism 断言 PASS",
+      "type": "boolean",
+      "severity": "high",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "QUA-03",
+      "category": "quantitative",
+      "criterion": "calcTotals 对任意非空合法输入满足恒等式 totalCents = afterDiscountGoodsCents + shippingFeeCents + insuranceFeeCents，且所有字段均为有限整数（无 NaN/Infinity/浮点尾差）",
+      "pass_condition": "calcTotals 对任意非空合法输入满足恒等式 totalCents = afterDiscountGoodsCents + shippingFeeCents + insuranceFeeCents，且所有字段均为有限整数（无 NaN/Infinity/浮点尾差）",
+      "verification_method": "unit_check.mjs Totals identity 断言 PASS",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "QUA-04",
+      "category": "quantitative",
+      "criterion": "会员折扣恒等式：storeDiscountCents + afterStoreDiscountCents = goodsSubtotalCents，且折扣减免额等于原价小计减 floor(小计*0.95)",
+      "pass_condition": "会员折扣恒等式：storeDiscountCents + afterStoreDiscountCents = goodsSubtotalCents，且折扣减免额等于原价小计减 floor(小计*0.95)",
+      "verification_method": "unit_check.mjs 中 304900 分小计对应减免 15245 分断言 PASS",
+      "type": "boolean",
+      "severity": "high",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "QUA-05",
+      "category": "quantitative",
+      "criterion": "空购物袋结算时运费、保价费、券抵扣与应付总额全部为 0",
+      "pass_condition": "空购物袋结算时运费、保价费、券抵扣与应付总额全部为 0",
+      "verification_method": "unit_check.mjs 空购物袋断言 PASS",
+      "type": "boolean",
+      "severity": "medium",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "QUA-06",
+      "category": "quantitative",
+      "criterion": "订单时间线 timeline 随每次合法状态跃迁追加 1 条记录，支付→发货→完成共含 4 条状态记录（含初始创建）",
+      "pass_condition": "订单时间线 timeline 随每次合法状态跃迁追加 1 条记录，支付→发货→完成共含 4 条状态记录（含初始创建）",
+      "verification_method": "unit_check.mjs 状态机 timeline 断言与 E2E-05 核对",
+      "type": "boolean",
+      "severity": "medium",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "QUA-07",
+      "category": "quantitative",
+      "criterion": "HTML/CSS/JS 中外部 http(s) script/link/CSS url 引用数为 0，浏览器完整交互流程外部网络请求数 = 0、未捕获 pageerror 数 = 0",
+      "pass_condition": "HTML/CSS/JS 中外部 http(s) script/link/CSS url 引用数为 0，浏览器完整交互流程外部网络请求数 = 0、未捕获 pageerror 数 = 0",
+      "verification_method": "unit_check.mjs 零外链检查 + verify_e2e.py E2E-09 PASS",
+      "type": "boolean",
+      "severity": "blocker",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "QUA-08",
+      "category": "quantitative",
+      "criterion": "刷新页面后 localStorage 正确恢复订单列表、订单状态与会员身份，不丢失历史履约记录",
+      "pass_condition": "刷新页面后 localStorage 正确恢复订单列表、订单状态与会员身份，不丢失历史履约记录",
+      "verification_method": "verify_e2e.py E2E-06 PASS",
+      "type": "boolean",
+      "severity": "high",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    },
+    {
+      "id": "QUA-09",
+      "category": "quantitative",
+      "criterion": "rubric.json 判据总数 >= 25，覆盖 visual / functional / quantitative 三个维度，每条 type=boolean 且含明确 pass_condition 与验证方法",
+      "pass_condition": "rubric.json 判据总数 >= 25，覆盖 visual / functional / quantitative 三个维度，每条 type=boolean 且含明确 pass_condition 与验证方法",
+      "verification_method": "统计 rubric/rubric.json items 数量与 category 分布",
+      "type": "boolean",
+      "severity": "high",
+      "pass_values": [
+        "是",
+        true
+      ],
+      "fail_values": [
+        "否",
+        false
+      ]
+    }
+  ]
+}
